@@ -11,7 +11,7 @@ THEME = 'theme-james'
 # theme-james settings (ignored by the default theme)
 SITE_TAGLINE = 'GenAI, LLMs & Python notes'
 SITE_DESCRIPTION = 'Notes on GenAI, LLMs, machine learning, Python, and tech education.'
-BRAND_MARK = 'Kactii'
+BRAND_MARK = 'CSP'
 if THEME == 'theme-james':
     DIRECT_TEMPLATES = ['index', 'categories', 'tags', 'archives', 'search']
     THEME_STATIC_DIR = 'theme'
@@ -21,7 +21,7 @@ DISABLE_URL_HASH = True
 
 # Copyright
 COPYRIGHT_YEAR = 2026
-COPYRIGHT_NAME = 'Kact Labs'
+COPYRIGHT_NAME = 'Raja CSP Raman'
 
 # Dark mode support
 THEME_COLOR_AUTO_DETECT_BROWSER_PREFERENCE = True
@@ -54,10 +54,10 @@ MENUITEMS = (
 
 # Social widget
 SOCIAL = (
-    ("github", "https://github.com/kactlabs"),
-    ("linkedin", "https://www.linkedin.com/company/kactii/home/"),
+    ("github", "https://github.com/rajacsp"),
+    ("linkedin", "https://www.linkedin.com/in/raja-csp-raman/"),
     ("substack", "https://articlevil.substack.com/"),
-    ("python", "https://kactlabs.github.io"),
+    ("python", "https://rajacsp.github.io/mlnotes/"),
 )
 
 DEFAULT_PAGINATION = 10
