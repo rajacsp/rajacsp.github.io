@@ -1041,7 +1041,7 @@ body {
 
 .index-count {
   display: block;
-  margin: 5px 0 3px;
+  margin: 0 0 20px;
   color: var(--heading);
   font: 400 62px/1 var(--display-font);
   letter-spacing: -3px;
