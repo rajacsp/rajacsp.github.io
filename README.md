@@ -26,6 +26,16 @@ make publish
 
 Generates the site using `publishconf.py` into the `output/` directory.
 
+## Switching Themes
+
+The default theme is `theme/`. To use the dark magazine-style `theme-james/` (ported from the Jekyll sample), edit one line in `pelicanconf.py`:
+
+```python
+THEME = 'theme-james'   # or 'theme' for the default
+```
+
+Restart the dev server after changing it. `theme-james` settings (`SITE_TAGLINE`, `SITE_DESCRIPTION`, `BRAND_MARK`) live in `pelicanconf.py`. Optional: `GOATCOUNTER = 'code'` enables analytics, and `GISCUS = {repo, repo_id, category, category_id}` enables comments.
+
 ## Shortcuts / Aliases
 
 Add these to your shell config (`~/.zshrc`) for convenience:
@@ -46,6 +56,7 @@ content/          # Blog posts and pages (Markdown)
 content/images/   # Static images
 content/pages/    # Static pages (e.g., About)
 theme/            # Custom Pelican theme (Flex-based)
+theme-james/      # Alternate dark theme (select via THEME in pelicanconf.py)
 pelicanconf.py    # Development config
 publishconf.py    # Production config
 ```

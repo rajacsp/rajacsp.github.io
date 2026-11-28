@@ -5,7 +5,16 @@ SITEURL = ""
 PATH = "content"
 TIMEZONE = 'America/Moncton'
 DEFAULT_LANG = 'en'
-THEME = 'theme'
+# Switch themes by changing this one line: 'theme' or 'theme-james'
+THEME = 'theme-james'
+
+# theme-james settings (ignored by the default theme)
+SITE_TAGLINE = 'GenAI, LLMs & Python notes'
+SITE_DESCRIPTION = 'Notes on GenAI, LLMs, machine learning, Python, and tech education.'
+BRAND_MARK = 'RC'
+if THEME == 'theme-james':
+    DIRECT_TEMPLATES = ['index', 'categories', 'tags', 'archives', 'search']
+    THEME_STATIC_DIR = 'theme'
 
 # Disable URL hash fragments in article links
 DISABLE_URL_HASH = True
