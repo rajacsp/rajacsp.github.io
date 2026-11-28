@@ -16,10 +16,12 @@ e.g. "CIM", "cim", "CIm":
 
 When asked to set/use an image as the cover page (OG/social preview) for a post:
 
-1. Find the source image referenced in the post's body, e.g.
-   `![id](image/<post-folder>/<file>.png)`.
+1. Find every source image referenced in the post's body, e.g.
+   `![id](image/<post-folder>/<file>.png)`. If the post has more than one
+   image, the steps below apply to ALL of them (not just one). The first
+   image that appears in the post body is the Cover.
 
-2. Optimize it with the repo script `optimize_image.py` (keeps images small
+2. Optimize each image with the repo script `optimize_image.py` (keeps images small
    enough for WhatsApp / Twitter / Open Graph crawlers to fetch and render):
 
    ```bash
@@ -30,14 +32,14 @@ When asked to set/use an image as the cover page (OG/social preview) for a post:
    suffix, e.g. `<file>-opt.jpg` (default: max width 1200px, target under 300 KB).
 
 3. Add (or update) a `Cover:` field in the post's front matter pointing to the
-   optimized image. The path is relative to `content/` (no leading slash):
+   optimized copy of the FIRST image in the post body. The path is relative to `content/` (no leading slash):
 
    ```
    Cover: image/<post-folder>/<file>-opt.jpg
    ```
 
-4. Also update the image reference in the post body to point to the optimized
-   copy, so the page and the cover use the same small file:
+4. Also update every image reference in the post body to point to its
+   optimized copy, so the page and the cover use the same small files:
 
    ```
    ![id](image/<post-folder>/<file>.png)
@@ -45,17 +47,17 @@ When asked to set/use an image as the cover page (OG/social preview) for a post:
    ![id](image/<post-folder>/<file>-opt.jpg)
    ```
 
-5. Delete the original source image. CIM does this itself, without asking
+5. Delete every original source image. CIM does this itself, without asking
    the user to do it:
 
    ```bash
    rm content/image/<post-folder>/<file>.png
    ```
 
-   Only the `-opt.jpg` file is kept. Run this only after steps 3 and 4 are
-   done and the `-opt.jpg` file exists. Before deleting, grep `content/` to
-   confirm no other post still references the original file. If one does,
-   skip the delete and tell the user.
+   Only the `-opt.jpg` files are kept. Run this only after steps 3 and 4 are
+   done and each `-opt.jpg` file exists. Before deleting each file, grep
+   `content/` to confirm no other post still references the original. If one
+   does, skip that delete and tell the user.
 
 ## Why optimize
 
