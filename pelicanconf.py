@@ -11,7 +11,7 @@ THEME = 'theme-james'
 # theme-james settings (ignored by the default theme)
 SITE_TAGLINE = 'GenAI, LLMs & Python notes'
 SITE_DESCRIPTION = 'Notes on GenAI, LLMs, machine learning, Python, and tech education.'
-BRAND_MARK = 'RC'
+BRAND_MARK = 'CSP'
 if THEME == 'theme-james':
     DIRECT_TEMPLATES = ['index', 'categories', 'tags', 'archives', 'search']
     THEME_STATIC_DIR = 'theme'
