@@ -36,6 +36,27 @@ When asked to set/use an image as the cover page (OG/social preview) for a post:
    Cover: image/<post-folder>/<file>-opt.jpg
    ```
 
+4. Also update the image reference in the post body to point to the optimized
+   copy, so the page and the cover use the same small file:
+
+   ```
+   ![id](image/<post-folder>/<file>.png)
+   ->
+   ![id](image/<post-folder>/<file>-opt.jpg)
+   ```
+
+5. Delete the original source image. CIM does this itself, without asking
+   the user to do it:
+
+   ```bash
+   rm content/image/<post-folder>/<file>.png
+   ```
+
+   Only the `-opt.jpg` file is kept. Run this only after steps 3 and 4 are
+   done and the `-opt.jpg` file exists. Before deleting, grep `content/` to
+   confirm no other post still references the original file. If one does,
+   skip the delete and tell the user.
+
 ## Why optimize
 
 The theme's `og:image` tag comes from the `Cover:` field
