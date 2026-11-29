@@ -1,15 +1,201 @@
 {% extends "base.html" %}
 {% block title %}Categories &ndash; {{ SITENAME }}{% endblock %}
 {% block content %}
+{# Categories are drawn large; tags fill the rest of the heart shape #}
+{% set cats = [] %}
+{% for category, cat_articles in categories|sort(attribute='0.name') %}
+  {% set _ = cats.append({'name': category.name, 'count': cat_articles|length, 'url': SITEURL ~ '/' ~ category.url}) %}
+{% endfor %}
+{% set tag_items = [] %}
+{% for tag, tag_articles in tags|sort(attribute='0.name') %}
+  {% set _ = tag_items.append({'name': tag.name, 'count': tag_articles|length, 'url': SITEURL ~ '/' ~ tag.url}) %}
+{% endfor %}
 <section class="search-page">
   <div class="archive-heading">
     <div><p class="eyebrow">Browse by topic</p><h1>Categories</h1></div>
     <span class="archive-count">{{ categories|length }} categories</span>
   </div>
-  <div class="tag-filter">
-    {% for category, cat_articles in categories|sort(attribute='0.name') %}
-    <a class="topic-tag" href="{{ SITEURL }}/{{ category.url }}">{{ category }} <span>{{ cat_articles|length }}</span></a>
+  <div class="word-cloud-wrap">
+    <canvas id="category-cloud" role="img" aria-label="Category and tag word cloud"></canvas>
+    <div id="cloud-lens" aria-hidden="true"></div>
+  </div>
+  <div class="tag-filter category-list">
+    {% for c in cats %}
+    <a class="topic-tag" href="{{ c.url }}">{{ c.name }} <span>{{ c.count }}</span></a>
     {% endfor %}
   </div>
 </section>
+<style>
+  .word-cloud-wrap { position: relative; width: 100%; max-width: 680px; margin: 2rem auto 0; }
+  #cloud-lens {
+    position: absolute; left: 0; top: 0;
+    padding: 0.45em 0.8em; min-width: 2.6em; min-height: 2.6em;
+    display: flex; align-items: center; justify-content: center;
+    border-radius: 999px; white-space: nowrap;
+    font-family: Georgia, "Times New Roman", serif; line-height: 1;
+    background: radial-gradient(circle at 35% 30%, rgba(255,255,255,0.18), rgba(16,20,27,0.92) 70%);
+    border: 2px solid rgba(255,255,255,0.35);
+    box-shadow: 0 10px 30px rgba(0,0,0,0.55), inset 0 0 18px rgba(255,255,255,0.08);
+    -webkit-backdrop-filter: blur(3px); backdrop-filter: blur(3px);
+    pointer-events: none; opacity: 0;
+    transform: translate(-50%, -50%) scale(0.4);
+    transition: transform 160ms ease-out, opacity 160ms ease-out;
+  }
+  #cloud-lens.is-on { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+  @media (prefers-reduced-motion: reduce) { #cloud-lens { transition: none; } }
+  .category-list { margin-top: 2rem; }
+  #category-cloud { display: block; width: 100%; }
+</style>
+<script>
+(function () {
+  var cats = {{ cats|tojson }};
+  var tags = {{ tag_items|tojson }};
+  var canvas = document.getElementById('category-cloud');
+  if (!canvas || !canvas.getContext) { return; }
+
+  var catNames = {};
+  var urls = {};
+  cats.forEach(function (c) { catNames[c.name] = true; urls[c.name] = c.url; });
+
+  // Scale a count into [lo, hi] relative to the other counts in its group.
+  function scaler(items, lo, hi) {
+    var counts = items.map(function (i) { return i.count; });
+    var min = Math.min.apply(null, counts), max = Math.max.apply(null, counts);
+    return function (n) {
+      var t = max > min ? (n - min) / (max - min) : 1;
+      return lo + t * (hi - lo);
+    };
+  }
+  var catSize = scaler(cats, 18, 38);
+  var tagSize = scaler(tags.length ? tags : [{count: 1}], 9, 13);
+
+  // Weight is the font size in CSS px (before scaling to the canvas width).
+  var list = cats.map(function (c) { return [c.name, catSize(c.count)]; });
+  tags.forEach(function (t) {
+    if (catNames[t.name]) { return; }  // skip tags that duplicate a category name
+    urls[t.name] = t.url;
+    list.push([t.name, tagSize(t.count)]);
+  });
+  // Place the largest words first so they get the centre of the heart.
+  list.sort(function (a, b) { return b[1] - a[1]; });
+
+  var catColors = ['#d8b58a', '#8cc8ff', '#9be3b4'];
+  var tagColors = ['#8593a7', '#a0adbe', '#c3a6ff', '#f0a3b8', '#7fb3d9'];
+  var FONT = 'Georgia, "Times New Roman", serif';
+  var placed = [];  // {word, x, y, w, h} in CSS px, for hover/click
+
+  // Heart test: (x^2 + y^2 - 1)^3 - x^2 y^3 <= 0 (x in ±1.14, y from -1 to 1.24, y up).
+  function inHeart(x, y) {
+    var a = x * x + y * y - 1;
+    return a * a * a - x * x * y * y * y <= 0;
+  }
+
+  // Lays words out on a coarse grid; no canvas pixels are read back.
+  function draw() {
+    var size = canvas.parentElement.clientWidth;
+    var ratio = window.devicePixelRatio || 1;
+    var scale = Math.min(1, size / 680);
+    canvas.width = size * ratio;
+    canvas.height = size * ratio;
+    canvas.style.height = size + 'px';
+    var ctx = canvas.getContext('2d');
+    ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
+    ctx.clearRect(0, 0, size, size);
+
+    var cell = 2;
+    var n = Math.floor(size / cell);
+    var s = size / 2.3;                    // heart units -> px
+    var cx = size / 2, cy = size / 2 + 0.118 * s;
+    var free = new Uint8Array(n * n);      // 1 = inside heart and empty
+    for (var gy = 0; gy < n; gy++) {
+      for (var gx = 0; gx < n; gx++) {
+        var px = (gx + 0.5) * cell, py = (gy + 0.5) * cell;
+        free[gy * n + gx] = inHeart((px - cx) / s, (cy - py) / s) ? 1 : 0;
+      }
+    }
+    function fits(x0, y0, x1, y1, mark) {
+      if (x0 < 0 || y0 < 0 || x1 >= n || y1 >= n) { return false; }
+      for (var y = y0; y <= y1; y++) {
+        for (var x = x0; x <= x1; x++) {
+          if (mark) { free[y * n + x] = 0; } else if (!free[y * n + x]) { return false; }
+        }
+      }
+      return true;
+    }
+
+    placed = [];
+    var ox = cx, oy = cy - 0.25 * s;       // start near the visual middle of the heart
+    list.forEach(function (item, idx) {
+      var word = item[0], fs = item[1] * scale;
+      var isCat = catNames[word];
+      ctx.font = (isCat ? '700 ' : '400 ') + fs + 'px ' + FONT;
+      var tw = ctx.measureText(word).width, th = fs * 0.95;
+      var rotate = !isCat && idx % 4 === 0;
+      var w = rotate ? th : tw, h = rotate ? tw : th;
+      var cw = Math.ceil(w / cell), ch = Math.ceil(h / cell);
+      // Archimedean spiral with roughly 2px between tried points.
+      for (var t = 0; t < 2000; t += 1 / Math.max(1, t)) {
+        var r = t * 0.8;
+        var gx0 = Math.round((ox + r * Math.cos(t) - w / 2) / cell);
+        var gy0 = Math.round((oy + r * Math.sin(t) - h / 2) / cell);
+        if (r > size) { break; }
+        if (!fits(gx0, gy0, gx0 + cw - 1, gy0 + ch - 1, false)) { continue; }
+        fits(gx0, gy0, gx0 + cw - 1, gy0 + ch - 1, true);
+        var x = gx0 * cell, y = gy0 * cell;
+        var p = isCat ? catColors : tagColors;
+        ctx.fillStyle = p[idx % p.length];
+        ctx.textBaseline = 'middle';
+        ctx.textAlign = 'center';
+        ctx.save();
+        ctx.translate(x + cw * cell / 2, y + ch * cell / 2);
+        if (rotate) { ctx.rotate(-Math.PI / 2); }
+        ctx.fillText(word, 0, 0);
+        ctx.restore();
+        placed.push({ word: word, x: x, y: y, w: cw * cell, h: ch * cell,
+                      fs: fs, bold: !!isCat, color: ctx.fillStyle });
+        return;
+      }
+    });
+  }
+
+  function hit(evt) {
+    var b = canvas.getBoundingClientRect();
+    var x = evt.clientX - b.left, y = evt.clientY - b.top;
+    for (var i = 0; i < placed.length; i++) {
+      var p = placed[i];
+      if (x >= p.x && x <= p.x + p.w && y >= p.y && y <= p.y + p.h) { return p; }
+    }
+    return null;
+  }
+
+  // Magnifier lens: shows the hovered word enlarged, centred on the word.
+  var lens = document.getElementById('cloud-lens');
+  var current = null;
+  function showLens(p) {
+    if (p === current) { return; }
+    current = p;
+    if (!p) { lens.classList.remove('is-on'); canvas.style.cursor = 'default'; return; }
+    canvas.style.cursor = 'pointer';
+    lens.textContent = p.word;
+    lens.style.color = p.color;
+    lens.style.fontWeight = p.bold ? '700' : '400';
+    lens.style.fontSize = Math.max(26, p.fs * 1.8) + 'px';
+    lens.style.left = (p.x + p.w / 2) + 'px';
+    lens.style.top = (p.y + p.h / 2) + 'px';
+    lens.classList.remove('is-on');
+    void lens.offsetWidth;  // restart the pop-in transition for each new word
+    lens.classList.add('is-on');
+  }
+  canvas.addEventListener('mousemove', function (e) { showLens(hit(e)); });
+  canvas.addEventListener('mouseleave', function () { showLens(null); });
+  canvas.addEventListener('click', function (e) { var p = hit(e); if (p && urls[p.word]) { window.location.href = urls[p.word]; } });
+
+  draw();
+  var timer;
+  window.addEventListener('resize', function () {
+    clearTimeout(timer);
+    timer = setTimeout(draw, 200);
+  });
+})();
+</script>
 {% endblock %}
