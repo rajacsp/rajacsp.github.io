@@ -1,5 +1,5 @@
 Title: Agentic AI Roadmap
-Date: 2026-11-11
+Date: 2026-11-09
 Category: AI Engineering
 Tags: Agentic AI, RAG, Context Engineering, Harness Engineering, Loop Engineering, MCP, Memory, Fine-Tuning, Evaluation, Observability, Guardrails
 Slug: agentic-ai-roadmap
