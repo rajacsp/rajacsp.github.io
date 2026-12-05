@@ -16,6 +16,16 @@ if THEME == 'theme-james':
     DIRECT_TEMPLATES = ['index', 'categories', 'tags', 'archives', 'search']
     THEME_STATIC_DIR = 'theme'
 
+import re
+
+
+def wrap_tables(html):
+    """Wrap each <table> in a scroll container so tables keep full width."""
+    html = re.sub(r'<table\b', '<div class="table-scroll"><table', html)
+    return html.replace('</table>', '</table></div>')
+
+JINJA_FILTERS = {'wrap_tables': wrap_tables}
+
 # Disable URL hash fragments in article links
 DISABLE_URL_HASH = True
 

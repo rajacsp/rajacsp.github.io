@@ -1539,11 +1539,17 @@ body {
   white-space: pre;
 }
 
-.reader-shell .post-content table {
-  display: block;
+.reader-shell .post-content .table-scroll {
   overflow-x: auto;
   width: 100%;
   max-width: 100%;
+  margin-bottom: 30px;
+}
+
+.reader-shell .post-content table {
+  display: table;
+  width: 100%;
+  margin-bottom: 0;
   font-size: 13px;
   line-height: 1.65;
 }

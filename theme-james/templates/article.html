@@ -26,7 +26,7 @@
       {%- for tag in (article.tags or []) -%}<a href="{{ SITEURL }}/{{ tag.url }}"><span class="topic-tag">{{ tag }}</span></a>{%- endfor -%}
     </div>
   </header>
-  <div class="post-content e-content" itemprop="articleBody">{{ article.content }}</div>
+  <div class="post-content e-content" itemprop="articleBody">{{ article.content|wrap_tables }}</div>
   <div class="reader-end"><span>Thanks for reading.</span><a href="{{ SITEURL }}/#writing">More from the notebook <span aria-hidden="true">→</span></a></div>
   {% if GISCUS %}
   <section class="post-comments" aria-label="Comments">
