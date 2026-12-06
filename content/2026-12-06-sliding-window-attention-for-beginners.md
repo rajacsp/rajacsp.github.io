@@ -193,5 +193,3 @@ How many sliding window layers a model uses for each full attention layer.
 Sliding Window Attention is a simple idea with a big effect: most words only need to look at their neighbours. By letting most layers focus on a small, sliding window and keeping a few layers with a full view, models like Gemma 3, OLMo 3 and Xiaomi MiMo can handle long text with much less memory, while staying almost as smart.
 
 Next time an AI model reads your 100-page PDF without breaking a sweat, there is a good chance a sliding window is quietly doing part of the work.
-
-Source: Sebastian Raschka, LLM Architecture Gallery, "Sliding Window Attention (SWA)"
