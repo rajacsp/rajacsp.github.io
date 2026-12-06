@@ -9,7 +9,7 @@ DEFAULT_LANG = 'en'
 THEME = 'theme-james'
 
 # theme-james settings (ignored by the default theme)
-SITE_TAGLINE = 'GenAI, LLMs & Python notes'
+SITE_TAGLINE = 'GenAI, LLMs, SpaceTech, FinTech & Python notes'
 SITE_DESCRIPTION = 'Notes on GenAI, LLMs, machine learning, Python, and tech education.'
 BRAND_MARK = 'CSP'
 if THEME == 'theme-james':
