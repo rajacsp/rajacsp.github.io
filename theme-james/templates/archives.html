@@ -9,12 +9,75 @@
   <div class="post-content">
     {% for year, year_articles in dates|groupby('date.year')|reverse %}
     <h2>{{ year }}</h2>
-    <ul>
-      {% for article in year_articles %}
-      <li>{{ article.date.strftime('%b %d') }} &mdash; <a href="{{ SITEURL }}/{{ article.url }}">{{ article.title|striptags }}</a></li>
-      {% endfor %}
-    </ul>
+    {% for month, month_articles in year_articles|groupby('date.month')|reverse %}
+    <table class="archive-table">
+      <thead>
+        <tr>
+          <th class="col-date">Date</th>
+          <th class="col-title">Article title</th>
+          <th class="col-count">Count</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for article in month_articles %}
+        <tr>
+          <td class="col-date">{{ article.date.strftime('%b-%d') }}</td>
+          <td class="col-title"><a href="{{ SITEURL }}/{{ article.url }}">{{ article.title|striptags }}</a></td>
+          {% if loop.first %}
+          <td class="col-count" rowspan="{{ month_articles|length }}">{{ month_articles|length }}</td>
+          {% endif %}
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+    {% endfor %}
     {% endfor %}
   </div>
 </section>
+<style>
+  table.archive-table {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    overflow: hidden;
+    margin: 0 0 24px;
+    background: transparent;
+  }
+  .archive-table tr:nth-child(even) { background: transparent; }
+  .archive-table th {
+    text-align: left;
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--muted);
+    padding: 12px 16px;
+    background: var(--surface);
+    border: 0;
+  }
+  .archive-table td {
+    padding: 10px 16px;
+    border: 0;
+    border-top: 1px solid var(--border);
+  }
+  .archive-table .col-date {
+    width: 110px;
+    white-space: nowrap;
+  }
+  .archive-table td.col-date {
+    font-family: var(--mono-font);
+    font-size: 13px;
+    color: var(--muted);
+  }
+  .archive-table .col-count {
+    width: 160px;
+    text-align: center;
+  }
+  .archive-table td.col-count {
+    font: 400 72px/1 var(--display-font);
+    vertical-align: middle;
+    color: var(--heading);
+    border-left: 1px solid var(--border);
+  }
+</style>
 {% endblock %}
