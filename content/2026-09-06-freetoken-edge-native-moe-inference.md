@@ -1,9 +1,12 @@
 Title: UC Berkeley Open-Sources FreeToken: Frontier-Scale MoE on Consumer Hardware
-Date: 2026-09-05
+Date: 2026-09-06
 Category: AI Infrastructure
 Tags: MoE, Inference, Edge AI, Open Source, LLM
 Slug: freetoken-edge-native-moe-inference
 Status: Published
+Cover: image/2026-09-06-freetoken-edge-native-moe-inference/1796532858217-opt.jpg
+
+![1796532858217](image/2026-09-06-freetoken-edge-native-moe-inference/1796532858217-opt.jpg)
 
 UC Berkeley has open-sourced **FreeToken**, an edge-native inference engine that runs frontier-scale Mixture-of-Experts (MoE) models on consumer hardware. It treats GPU, CPU, host memory, and PCIe interconnects as a single unified inference platform.
 
