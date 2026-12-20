@@ -6,6 +6,7 @@
     <div><p class="eyebrow">Everything written</p><h1>Archives</h1></div>
     <span class="archive-count">{{ dates|length }} entries</span>
   </div>
+  <p><a href="{{ SITEURL }}/archives-advanced.html">View post with better visual</a></p>
   <div class="post-content">
     {% for year, year_articles in dates|groupby('date.year')|reverse %}
     <h2>{{ year }}</h2>
