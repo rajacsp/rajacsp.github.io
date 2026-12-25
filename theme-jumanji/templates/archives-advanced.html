@@ -157,7 +157,7 @@
   var left = place(monthKeys, monthTotal);
   var right = place(catNames, catTotal);
 
-  var palette = ['#d8b58a', '#7fb7e6', '#9bd1a0', '#e59a9a', '#b9a3e3', '#e6c86e', '#74c7c0', '#e0a1c9', '#c9d27a', '#e8946b', '#8d99a8'];
+  var palette = ['#e3b448', '#6fd6a0', '#9bd1a0', '#e59a9a', '#b9a3e3', '#e6c86e', '#74c7c0', '#e0a1c9', '#c9d27a', '#e8946b', '#7f9a89'];
   var color = {};
   catNames.forEach(function (c, i) { color[c] = c === 'Other' ? palette[palette.length - 1] : palette[i % (palette.length - 1)]; });
 
@@ -223,7 +223,7 @@
   monthKeys.forEach(function (k) {
     var n = left[k];
     var g = el('g', { 'class': 'sk-node' });
-    g.appendChild(el('rect', { x: LEFT_X, y: n.y, width: NODE_W, height: Math.max(n.h, 1), fill: '#8d99a8' }));
+    g.appendChild(el('rect', { x: LEFT_X, y: n.y, width: NODE_W, height: Math.max(n.h, 1), fill: '#7f9a89' }));
     g.appendChild(el('text', { x: LEFT_X - 8, y: n.y + n.h / 2, 'text-anchor': 'end', 'dominant-baseline': 'middle' }, monthLabel(k)));
     g.appendChild(el('title', {}, monthLabel(k) + ': ' + monthTotal[k] + ' posts'));
     bind(g, function (l) { return l.m === k; });
@@ -250,7 +250,7 @@
 
   var NS = 'http://www.w3.org/2000/svg';
   var QUARTERS = ['Q1 (Jan-Mar)', 'Q2 (Apr-Jun)', 'Q3 (Jul-Sep)', 'Q4 (Oct-Dec)'];
-  var COLORS = ['#7fb7e6', '#9bd1a0', '#d8b58a', '#e59a9a'];
+  var COLORS = ['#6fd6a0', '#9bd1a0', '#e3b448', '#e59a9a'];
 
   var W = 640, H = 640, CX = 320, CY = 330;
   var OUTER = 270, THICK = 18, GAP = 6, SWEEP = Math.PI * 1.5;
@@ -328,7 +328,7 @@
 
   var NS = 'http://www.w3.org/2000/svg';
   var MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
-  var QUARTER_COLORS = ['#7fb7e6', '#9bd1a0', '#d8b58a', '#e59a9a'];
+  var QUARTER_COLORS = ['#6fd6a0', '#9bd1a0', '#e3b448', '#e59a9a'];
   var SERIES = ['GenAI', 'AI Engineering', 'Other'];
   var SERIES_COLORS = ['#5fd0e6', '#e8d08a', '#f08a5d'];
 
@@ -381,8 +381,8 @@
   var svg = el('svg', { viewBox: '0 0 ' + W + ' ' + H, width: '100%', role: 'img' });
   var defs = el('defs', {});
   var grad = el('radialGradient', { id: 'polar-core-grad', cx: '50%', cy: '50%', r: '50%' });
-  grad.appendChild(el('stop', { offset: '0%', 'stop-color': '#2b2547' }));
-  grad.appendChild(el('stop', { offset: '100%', 'stop-color': '#3d3a5c' }));
+  grad.appendChild(el('stop', { offset: '0%', 'stop-color': '#12261c' }));
+  grad.appendChild(el('stop', { offset: '100%', 'stop-color': '#1f4030' }));
   defs.appendChild(grad);
   svg.appendChild(defs);
 
@@ -390,7 +390,7 @@
   [R_BUB0, (R_BUB0 + R_BUB1) / 2, R_BUB1].forEach(function (r) {
     svg.appendChild(el('circle', { cx: CX, cy: CY, r: r, fill: 'none', stroke: 'currentColor', 'stroke-opacity': 0.25, 'stroke-dasharray': '3 4' }));
   });
-  svg.appendChild(el('circle', { cx: CX, cy: CY, r: R_CORE, fill: 'url(#polar-core-grad)', stroke: '#6f8fd8', 'stroke-width': 1.5 }));
+  svg.appendChild(el('circle', { cx: CX, cy: CY, r: R_CORE, fill: 'url(#polar-core-grad)', stroke: '#6fd6a0', 'stroke-width': 1.5 }));
 
   // Quarter bands with curved labels. Bottom labels use a reversed path so text reads upright.
   for (var q = 0; q < 4; q++) {
@@ -416,7 +416,7 @@
     if (!m.total) { return; }
 
     var h = (m.total / maxTotal) * BAR_MAX;
-    var bar = el('path', { d: sectorPath(R_CORE, R_CORE + h, d0 + SLOT * 0.1, d0 + SLOT * 0.9), fill: QUARTER_COLORS[q], 'fill-opacity': 0.85, stroke: '#2b2547', 'stroke-width': 1, 'class': 'pl-bar' });
+    var bar = el('path', { d: sectorPath(R_CORE, R_CORE + h, d0 + SLOT * 0.1, d0 + SLOT * 0.9), fill: QUARTER_COLORS[q], 'fill-opacity': 0.85, stroke: '#12261c', 'stroke-width': 1, 'class': 'pl-bar' });
     bar.appendChild(el('title', {}, MONTHS[mi] + ' ' + year + ': ' + m.total + (m.total === 1 ? ' post' : ' posts')));
     svg.appendChild(bar);
 
@@ -453,12 +453,12 @@
 </script>
 <style>
   .polar-activity svg { display: block; max-width: 700px; margin: 0 auto; height: auto; color: var(--text); }
-  .polar-activity .pl-disc { fill: #464a63; }
+  .polar-activity .pl-disc { fill: #2c4a39; }
   .polar-activity text { fill: var(--heading); }
-  .polar-activity .pl-band-label { fill: #14161d; font-size: 12px; font-weight: 700; letter-spacing: 0.12em; }
-  .polar-activity .pl-month { fill: #c9cfe6; font-size: 11px; }
+  .polar-activity .pl-band-label { fill: #0a140f; font-size: 12px; font-weight: 700; letter-spacing: 0.12em; }
+  .polar-activity .pl-month { fill: #cfe0cc; font-size: 11px; }
   .polar-activity .pl-title { fill: #ffffff; font-size: 34px; font-family: var(--display-font); }
-  .polar-activity .pl-sub { fill: #c9cfe6; font-size: 13px; }
+  .polar-activity .pl-sub { fill: #cfe0cc; font-size: 13px; }
   .polar-activity .pl-legend { fill: var(--text); font-size: 13px; }
   .polar-activity .pl-bar:hover, .polar-activity .pl-bubble:hover { opacity: 0.75; }
   .radial-words svg { display: block; max-width: 640px; margin: 0 auto; height: auto; color: var(--text); }
