@@ -6,13 +6,13 @@ PATH = "content"
 TIMEZONE = 'America/Moncton'
 DEFAULT_LANG = 'en'
 # Switch themes by changing this one line: 'theme', 'theme-james' or 'theme-jumanji'
-THEME = 'theme-jumanji'
+THEME = 'theme-james'
 
 # theme-james settings (ignored by the default theme)
 SITE_TAGLINE = 'GenAI, LLMs, SpaceTech, FinTech & Python notes'
 SITE_DESCRIPTION = 'Notes on GenAI, LLMs, machine learning, Python, and tech education.'
 BRAND_MARK = 'CSP'
-if THEME in ('theme-james', 'theme-james'):
+if THEME in ('theme-james', 'theme-jumanji'):
     DIRECT_TEMPLATES = ['index', 'categories', 'tags', 'archives', 'archives-advanced', 'search']
     THEME_STATIC_DIR = 'theme'
 
