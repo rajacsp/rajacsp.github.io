@@ -3,6 +3,9 @@ Date: 2026-06-08
 Category: GenAI Engineering
 Tags: agentic-ai, linux-kernel, code-review, rust, llm, sashiko
 Slug: sashiko-agentic-kernel-review
+Cover: image/2026-06-08-sashiko-agentic-kernel-review/1798221936365-opt.jpg
+
+![1798221936365](image/2026-06-08-sashiko-agentic-kernel-review/1798221936365-opt.jpg)
 
 Sashiko (刺し子, "little stabs") borrows its name from a Japanese reinforcement-stitching technique — fabric repaired and strengthened at its points of wear. The metaphor is the whole pitch: an agentic system that stitches over the weak spots in proposed Linux kernel patches before they land. It's written in Rust (~85% of the repo), Apache-2.0 licensed under the Linux Foundation, and self-contained — no external agentic CLI tools, just patches in and structured reviews out.
 

@@ -3,6 +3,9 @@ Date: 2026-06-09
 Category: AI Practice
 Tags: robotics, pepper, softbank, aldebaran, hardware-startups, failure-analysis, product-market-fit
 Slug: how-pepper-failed
+Cover: image/2026-06-01-how-pepper-robot-failed/1798220531574-opt.jpg
+
+![1798220531574](image/2026-06-01-how-pepper-robot-failed/1798220531574-opt.jpg)
 
 In 2014, Masayoshi Son stood on a Tokyo stage and unveiled Pepper — a wide-eyed white humanoid he called the world's first robot that could read human emotions. He was not pitching a gadget. He was pitching a new era, one where SoftBank would lead the way as robots moved from the factory floor into the home, the way computers had moved from offices into pockets.
 

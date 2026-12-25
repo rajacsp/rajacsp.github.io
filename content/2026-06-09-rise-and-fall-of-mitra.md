@@ -3,6 +3,9 @@ Date: 2026-06-09
 Category: AI Practice
 Tags: robotics, mitra, invento-robotics, hardware-startups, failure-analysis, product-market-fit
 Slug: rise-and-fall-of-mitra
+Cover: image/2026-06-09-rise-and-fall-of-mitra/1798221190711-opt.jpg
+
+![1798221190711](image/2026-06-09-rise-and-fall-of-mitra/1798221190711-opt.jpg)
 
 In November 2017, a five-foot robot named Mitra greeted Ivanka Trump and chatted with Narendra Modi at the Global Entrepreneurship Summit in Hyderabad. It was the kind of moment a founder cannot buy — national press, a viral clip, India's own humanoid robot sharing a stage with world leaders.
 
