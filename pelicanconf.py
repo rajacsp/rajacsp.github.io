@@ -12,7 +12,7 @@ THEME = 'theme-jumanji'
 SITE_TAGLINE = 'GenAI, LLMs, SpaceTech, FinTech & Python notes'
 SITE_DESCRIPTION = 'Notes on GenAI, LLMs, machine learning, Python, and tech education.'
 BRAND_MARK = 'CSP'
-if THEME in ('theme-james', 'theme-jumanji'):
+if THEME in ('theme-james', 'theme-james'):
     DIRECT_TEMPLATES = ['index', 'categories', 'tags', 'archives', 'archives-advanced', 'search']
     THEME_STATIC_DIR = 'theme'
 
