@@ -3,8 +3,9 @@ Date: 2026-04-19
 Category: GenAI Engineering
 Tags: ollama, llm, ubuntu, cloud-llm, local-ai, kactii, linux
 Slug: using-free-cloud-llms-via-ollama-ubuntu
+Cover: image/2026-04-18-using-free-cloud-llms-via-ollama-ubuntu/1798224560806-opt.jpg
 
----
+![1798224560806](image/2026-04-18-using-free-cloud-llms-via-ollama-ubuntu/1798224560806-opt.jpg)
 
 Ollama is a lightweight, open-source LLM runner. Its `:cloud` model suffix lets you route prompts to free-tier hosted models — no GPU, no paid API key required. Useful for learning, prototyping, and small projects on modest hardware.
 

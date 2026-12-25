@@ -3,8 +3,9 @@ Date: 2026-04-19
 Category: Docker
 Tags: Docker, Lubuntu, Linux, Webtop, Container
 Slug: lubuntu-on-docker
+Cover: image/2026-04-19-lubuntu-on-docker/1798223712795-opt.jpg
 
-
+![1798223712795](image/2026-04-19-lubuntu-on-docker/1798223712795-opt.jpg)
 
 ### TLDR;
 

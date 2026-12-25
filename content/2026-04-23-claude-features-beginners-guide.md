@@ -4,7 +4,9 @@ Date: 2026-04-23
 Category: AI Fundamentals
 Tags: claude, anthropic, genai-beginners, ai-tools, llm-workflows, productivity
 Slug: claude-features-beginners-guide
+Cover: image/2026-04-23-claude-features-beginners-guide/1798223573364-opt.jpg
 
+![1798223573364](image/2026-04-23-claude-features-beginners-guide/1798223573364-opt.jpg)
 
 ## Introduction
 

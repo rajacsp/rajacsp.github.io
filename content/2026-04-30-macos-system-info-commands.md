@@ -3,6 +3,9 @@ Date: 2026-05-01
 Category: DevTools
 Tags: macos, terminal, cli, sysadmin, commands
 Slug: macos-system-info-commands
+Cover: image/2026-04-30-macos-system-info-commands/1798223429906-opt.jpg
+
+![1798223429906](image/2026-04-30-macos-system-info-commands/1798223429906-opt.jpg)
 
 Getting your macOS system and disk information from the terminal is straightforward once you know the right commands. Here's a quick reference.
 

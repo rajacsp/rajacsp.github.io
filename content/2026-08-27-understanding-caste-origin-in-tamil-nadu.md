@@ -2,8 +2,11 @@ Title: Understanding Caste Origin in Tamil Nadu
 Date: 2026-09-05
 Category: History
 Tags: Thevar, Tamil Nadu, Titles, Onomastics, Social History
-Slug: thevar-title-not-caste-origins
+Slug: understanding-caste-origin-in-tamil-nadu
+Cover: image/2026-08-27-understanding-caste-origin-in-tamil-nadu/1798224243402-opt.jpg
 Status: Published
+
+![1798224243402](image/2026-08-27-understanding-caste-origin-in-tamil-nadu/1798224243402-opt.jpg)
 
 A claim from social researchers in Tamil Nadu holds that "Thevar" was never a caste name at its root — it was a title given to the leader of a rural place, and only later came to be read as a community label. There is significant truth in this. It reflects a well-documented South Indian pattern in which honorific titles gradually harden into caste identities.
 
