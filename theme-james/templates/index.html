@@ -19,23 +19,35 @@
   </section>
   {% endif %}
 
+  {% set is_home = output_file == 'index.html' %}
+  {% if is_home %}
+    {% set ns = namespace(featured=none) %}
+    {% for a in articles if ns.featured is none and a.metadata.get('featured', '')|lower in ['yes', 'true', '1'] %}{% set ns.featured = a %}{% endfor %}
+    {% set featured = ns.featured %}
+    {% set rest = articles|reject('equalto', featured)|list if featured else articles %}
+  {% else %}
+    {% set featured = articles[0] if articles else none %}
+    {% set rest = articles[1:] %}
+  {% endif %}
   {% if articles %}
+  {% if featured %}
   <section class="featured-section" id="writing" aria-labelledby="featured-heading">
     <div class="section-bar">
-      <h2 class="section-label" id="featured-heading">{% if output_file == 'index.html' %}Latest entry{% elif category is defined %}{{ category }}{% elif tag is defined %}{{ tag }}{% else %}Entries{% endif %}</h2>
+      <h2 class="section-label" id="featured-heading">{% if is_home %}Featured Article{% elif category is defined %}{{ category }}{% elif tag is defined %}{{ tag }}{% else %}Entries{% endif %}</h2>
       <span class="section-rule" aria-hidden="true"></span>
       <span class="section-number">01</span>
     </div>
-    {{ card(articles[0], featured=True) }}
+    {{ card(featured, featured=True) }}
   </section>
-  {% if articles|length > 1 %}
-  <section class="archive-section" aria-labelledby="archive-heading">
+  {% endif %}
+  {% if rest|length > 0 %}
+  <section class="archive-section"{% if not featured %} id="writing"{% endif %} aria-labelledby="archive-heading">
     <div class="archive-heading">
       <div><p class="eyebrow">Ideas, tools &amp; observations</p><h2 id="archive-heading">From Collection</h2></div>
-      <span class="archive-count">{{ articles|length - 1 }} more {% if articles|length == 2 %}entry{% else %}entries{% endif %}</span>
+      <span class="archive-count">{{ rest|length }} {% if featured %}more {% endif %}{% if rest|length == 1 %}entry{% else %}entries{% endif %}</span>
     </div>
     <div class="story-grid">
-      {% for article in articles[1:] %}{{ card(article) }}{% endfor %}
+      {% for article in rest %}{{ card(article) }}{% endfor %}
     </div>
   </section>
   {% endif %}

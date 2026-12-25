@@ -33,39 +33,39 @@ PARC hired some of the brightest computer scientists of the era and gave them fr
 
 ## The Timeline
 
-| Year | Event |
-|---|---|
-| 1970 | Xerox opens PARC in Palo Alto, thousands of kilometres from headquarters |
-| 1971 | Gary Starkweather builds the first laser printer at PARC |
-| 1973 | PARC builds the Alto, a personal computer with a mouse, windows, icons and a bitmapped display |
-| 1973 | Bob Metcalfe invents Ethernet to connect Alto computers in a network |
-| 1970s | Alan Kay's team develops Smalltalk, an early object-oriented language with overlapping windows |
-| 1977 | "Futures Day" in Boca Raton, Florida: PARC demonstrates its work to Xerox leadership, who are largely unimpressed |
-| 1977 | Xerox launches the 9700 laser printer, which becomes a major money-maker |
-| 1979 | Steve Jobs visits PARC after Xerox invests in pre-IPO Apple shares |
-| 1979 | Bob Metcalfe leaves and founds 3Com to sell Ethernet |
-| 1980-81 | Larry Tesler joins Apple; Charles Simonyi joins Microsoft |
-| 1981 | Xerox launches the Star 8010 at about US$16,595 per workstation; it sells poorly |
-| 1982 | John Warnock and Chuck Geschke leave PARC and found Adobe |
-| 1983 | Apple launches the Lisa |
-| 1984 | Apple launches the Macintosh at US$2,495 |
-| 1985 | Microsoft releases Windows 1.0 |
-| 1988 | The book "Fumbling the Future" tells the Xerox PARC story |
-| 1989 | Xerox sues Apple over the Macintosh interface; most claims are dismissed in 1990 |
+| Year    | Event                                                                                                             |
+| ------- | ----------------------------------------------------------------------------------------------------------------- |
+| 1970    | Xerox opens PARC in Palo Alto, thousands of kilometres from headquarters                                          |
+| 1971    | Gary Starkweather builds the first laser printer at PARC                                                          |
+| 1973    | PARC builds the Alto, a personal computer with a mouse, windows, icons and a bitmapped display                    |
+| 1973    | Bob Metcalfe invents Ethernet to connect Alto computers in a network                                              |
+| 1970s   | Alan Kay's team develops Smalltalk, an early object-oriented language with overlapping windows                    |
+| 1977    | "Futures Day" in Boca Raton, Florida: PARC demonstrates its work to Xerox leadership, who are largely unimpressed |
+| 1977    | Xerox launches the 9700 laser printer, which becomes a major money-maker                                          |
+| 1979    | Steve Jobs visits PARC after Xerox invests in pre-IPO Apple shares                                                |
+| 1979    | Bob Metcalfe leaves and founds 3Com to sell Ethernet                                                              |
+| 1980-81 | Larry Tesler joins Apple; Charles Simonyi joins Microsoft                                                         |
+| 1981    | Xerox launches the Star 8010 at about US$16,595 per workstation; it sells poorly                                  |
+| 1982    | John Warnock and Chuck Geschke leave PARC and found Adobe                                                         |
+| 1983    | Apple launches the Lisa                                                                                           |
+| 1984    | Apple launches the Macintosh at US$2,495                                                                          |
+| 1985    | Microsoft releases Windows 1.0                                                                                    |
+| 1988    | The book "Fumbling the Future" tells the Xerox PARC story                                                         |
+| 1989    | Xerox sues Apple over the Macintosh interface; most claims are dismissed in 1990                                  |
 
 ## The Inventions Xerox Had First
 
 PARC's output was remarkable. Many tools we now take for granted were working there in the 1970s.
 
-| PARC Invention | What It Became | Who Made It Mainstream |
-|---|---|---|
-| Graphical user interface | Windows, icons, menus, pointer | Apple, Microsoft |
-| Mouse-driven computing | Standard on every desktop | Apple, Microsoft |
-| Ethernet | Office and home networking | 3Com and the networking industry |
-| WYSIWYG text editing | Modern word processors | Microsoft Word |
-| Laser printing | Office printing | Xerox, HP and others |
-| Page description concepts | PostScript and PDF | Adobe |
-| Object-oriented programming ideas | Modern software design | The wider software industry |
+| PARC Invention                    | What It Became                 | Who Made It Mainstream           |
+| --------------------------------- | ------------------------------ | -------------------------------- |
+| Graphical user interface          | Windows, icons, menus, pointer | Apple, Microsoft                 |
+| Mouse-driven computing            | Standard on every desktop      | Apple, Microsoft                 |
+| Ethernet                          | Office and home networking     | 3Com and the networking industry |
+| WYSIWYG text editing              | Modern word processors         | Microsoft Word                   |
+| Laser printing                    | Office printing                | Xerox, HP and others             |
+| Page description concepts         | PostScript and PDF             | Adobe                            |
+| Object-oriented programming ideas | Modern software design         | The wider software industry      |
 
 Only one of these, laser printing, made Xerox big money. That detail tells most of the story.
 
@@ -81,14 +81,14 @@ According to accounts from people who attended, some executives' spouses showed 
 
 The Xerox story matches the signs of Autodoxia Syndrome closely.
 
-| Autodoxia Sign | What Happened at Xerox |
-|---|---|
-| Only ideas that match leadership's thinking are accepted | The laser printer fit the copier model, so it was approved |
-| Ideas are judged by experience, not merit | Copier executives judged computers through a copier lens |
-| Feedback flows in one direction | PARC demonstrated; headquarters decided |
-| Team ideas get dropped, then succeed elsewhere | GUI, Ethernet and PostScript built other companies |
-| Talented people stop trying, then leave | Key PARC researchers left to build elsewhere |
-| Success is credited to leadership's own vision | The copier business was seen as proof that leadership was right |
+| Autodoxia Sign                                           | What Happened at Xerox                                          |
+| -------------------------------------------------------- | --------------------------------------------------------------- |
+| Only ideas that match leadership's thinking are accepted | The laser printer fit the copier model, so it was approved      |
+| Ideas are judged by experience, not merit                | Copier executives judged computers through a copier lens        |
+| Feedback flows in one direction                          | PARC demonstrated; headquarters decided                         |
+| Team ideas get dropped, then succeed elsewhere           | GUI, Ethernet and PostScript built other companies              |
+| Talented people stop trying, then leave                  | Key PARC researchers left to build elsewhere                    |
+| Success is credited to leadership's own vision           | The copier business was seen as proof that leadership was right |
 
 **The Copier Lens**
 Leadership saw value only in products that put marks on paper. The laser printer passed this test. The personal computer did not.
@@ -124,12 +124,12 @@ Accepting an idea years after the team proposed it, and in a form shaped mainly 
 
 When ideas are repeatedly ignored, the people who had them start looking elsewhere. Xerox learned this the hard way.
 
-| Person | PARC Contribution | Where They Went |
-|---|---|---|
-| Bob Metcalfe | Ethernet | Founded 3Com |
-| Larry Tesler | User interface work | Joined Apple |
-| Charles Simonyi | Bravo WYSIWYG editor | Joined Microsoft, led Word and Excel work |
-| John Warnock and Chuck Geschke | Page description research | Founded Adobe |
+| Person                         | PARC Contribution         | Where They Went                           |
+| ------------------------------ | ------------------------- | ----------------------------------------- |
+| Bob Metcalfe                   | Ethernet                  | Founded 3Com                              |
+| Larry Tesler                   | User interface work       | Joined Apple                              |
+| Charles Simonyi                | Bravo WYSIWYG editor      | Joined Microsoft, led Word and Excel work |
+| John Warnock and Chuck Geschke | Page description research | Founded Adobe                             |
 
 Each departure took valuable knowledge and energy out of Xerox and into companies that would compete in the markets Xerox could have led.
 
