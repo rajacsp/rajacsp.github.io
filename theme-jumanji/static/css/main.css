@@ -1915,3 +1915,11 @@ body {
 @media screen and (max-width: 680px) {
   .story-grid { column-count: 1; }
 }
+
+/* more vertical space around the "Latest entry" bar */
+.featured-section {
+  margin-top: 56px;
+}
+.section-bar {
+  margin-bottom: 28px;
+}
