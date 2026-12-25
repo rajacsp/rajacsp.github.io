@@ -3,6 +3,9 @@ Date: 2026-05-01
 Category: GenAI
 Tags: GenAI, LLM, NVIDIA, NemoClaw, Ollama, Docker
 Slug: exploring-nemoclaw
+Cover: image/2026-05-01-exploring-nemoclaw/1798223293402-opt.jpg
+
+![1798223293402](image/2026-05-01-exploring-nemoclaw/1798223293402-opt.jpg)
 
 NemoClaw is NVIDIA's agent sandbox that lets you run AI assistants locally using your own inference backend — Ollama, llama.cpp, or cloud providers. It bundles OpenShell as a gateway and OpenClaw as the agent runtime, all orchestrated through Docker containers.
 

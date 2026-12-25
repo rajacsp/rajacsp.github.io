@@ -3,6 +3,9 @@ Date: 2026-05-02
 Category: Life
 Tags: life, education, tamilnadu, personal
 Slug: 2026-05-02-how-tamilnadu-govt-paved-my-computer-dream
+Cover: image/2026-05-02-how-tamilnadu-govt-paved-my-computer-dream/1798223182880-opt.jpg
+
+![1798223182880](image/2026-05-02-how-tamilnadu-govt-paved-my-computer-dream/1798223182880-opt.jpg)
 
 When I was in 11th grade, my school — a Government Higher Secondary School — got its first color computer.
 
@@ -19,7 +22,6 @@ Fast forward almost 26 years — I still hear Illayaraja's songs every time I si
 Education is the greatest weapon of all time, and I got mine with the help of Kalaignar.
 
 Thanks to Kalaignar and his education policies — they changed everything.
-
 
 ![1777688401426]({static}/image/2026-05-02-how-tamilnadu-govt-paved-my-computer-dream/1777688401426.png)
 

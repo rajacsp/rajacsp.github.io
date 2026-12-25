@@ -3,6 +3,9 @@ Date: 2026-06-03
 Category: GenAI
 Tags: genai, interview, llm, rag, agents, mlops, compliance
 Slug: 100-real-genai-engineer-interview-questions
+Cover: image/2026-06-03-100-genai-basic-interview-questions/1798222472881-opt.jpg
+
+![1798222472881](image/2026-06-03-100-genai-basic-interview-questions/1798222472881-opt.jpg)
 
 ## Training & Adaptation Strategy
 

@@ -3,6 +3,9 @@ Date: 2026-06-02
 Category: GenAI
 Tags: genai, interview, llm, rag, fine-tuning, mlops
 Slug: 50-basic-genai-engineer-interview-questions
+Cover: image/2026-06-02-50-genai-basic-interview-questions/1798223015983-opt.jpg
+
+![1798223015983](image/2026-06-02-50-genai-basic-interview-questions/1798223015983-opt.jpg)
 
 A starter question bank for screening entry-level GenAI engineers. Grouped by theme, covering fundamentals through production concerns.
 
