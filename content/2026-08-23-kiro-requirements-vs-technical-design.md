@@ -3,7 +3,10 @@ Date: 2026-08-29
 Category: Agentic Engineering
 Tags: kiro, spec-driven-development, requirements, technical-design, ai-ides
 Slug: kiro-requirements-vs-technical-design
+Cover: image/2026-08-23-kiro-requirements-vs-technical-design/1798224902271-opt.jpg
 Status: Published
+
+![1798224902271](image/2026-08-23-kiro-requirements-vs-technical-design/1798224902271-opt.jpg)
 
 Every Kiro spec opens with a small but consequential fork: what do you author first? The IDE offers two starting points — Requirements or Technical Design — and treats Requirements as the recommended default. The choice isn't cosmetic. It decides which artifact is the source of truth and which is derived, and that ordering shapes how traceable, defensible, and maintainable the resulting spec turns out to be. Get it right and the spec reads like a clean argument from need to implementation. Get it wrong and you spend the rest of the project reverse-justifying decisions no one can quite explain.
 

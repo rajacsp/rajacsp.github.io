@@ -3,7 +3,9 @@ Date: 2026-04-18
 Category: Engineering
 Tags: claude-code, agentic-engineering, llm-tooling, project-structure
 Slug: claude-code-project-structure-explained
+Cover: image/2026-01-02-claude-code-project-structure-explained/1798224755557-opt.jpg
 
+![1798224755557](image/2026-01-02-claude-code-project-structure-explained/1798224755557-opt.jpg)
 
 Most Claude Code projects start with a `CLAUDE.md` and nothing else. Here is the full structure that turns Claude from a coding assistant into an engineering partner.
 
