@@ -1,0 +1,537 @@
+{% extends "base.html" %}
+{% block title %}Archives Chart &ndash; {{ SITENAME }}{% endblock %}
+{% block content %}
+{% set month_names = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'] %}
+{# Chart-only grouping of similar categories. Post front matter is not changed. #}
+{% set category_groups = {
+  'Generative AI': 'GenAI',
+  'GenAI Engineering': 'GenAI',
+  'GenAI for Beginners': 'GenAI',
+  'GenAI Basics': 'GenAI',
+  'AI Practice': 'AI Engineering',
+  'Agentic Engineering': 'AI Engineering',
+  'Agents': 'AI Engineering',
+  'AI Fundamentals': 'AI Engineering',
+  'AI Infrastructure': 'AI Engineering'
+} %}
+{# Find the busiest month across all years so every chart shares one scale. #}
+{% set ns = namespace(max=0, max_label='', active=0) %}
+{% for year, year_articles in dates|groupby('date.year') %}
+  {% for month, month_articles in year_articles|groupby('date.month') %}
+    {% set ns.active = ns.active + 1 %}
+    {% if month_articles|length > ns.max %}
+      {% set ns.max = month_articles|length %}
+      {% set ns.max_label = month_names[month - 1] ~ ' ' ~ year %}
+    {% endif %}
+  {% endfor %}
+{% endfor %}
+<section class="search-page">
+  <div class="archive-heading">
+    <div><p class="eyebrow">Posts per month</p><h1>Archives Chart</h1></div>
+    <span class="archive-count">{{ dates|length }} entries</span>
+  </div>
+  <p class="chart-summary">
+    {{ ns.active }} active months. Busiest month: {{ ns.max_label }} with {{ ns.max }} posts.
+    <a href="{{ SITEURL }}/archives.html">Full list</a>
+  </p>
+  <div class="post-content">
+    {% for year, year_articles in dates|groupby('date.year')|reverse %}
+    {% set counts = {} %}
+    {% for month, month_articles in year_articles|groupby('date.month') %}
+      {% set _ = counts.update({month: month_articles|length}) %}
+    {% endfor %}
+    <div class="chart-card">
+      <div class="chart-card-head">
+        <h2>{{ year }}</h2>
+        <span class="archive-count">{{ year_articles|length }} posts</span>
+      </div>
+      <div class="bar-chart" role="img" aria-label="Posts per month in {{ year }}">
+        {% for m in range(1, 13) %}
+        {% set c = counts.get(m, 0) %}
+        <div class="bar-col" title="{{ month_names[m - 1] }} {{ year }}: {{ c }} post{{ '' if c == 1 else 's' }}">
+          <span class="bar-value">{{ c if c else '' }}</span>
+          <div class="bar-track">
+            <div class="bar{{ ' bar-empty' if c == 0 }}" style="height: {{ (c / ns.max * 100)|round(1) if c else 0 }}%"></div>
+          </div>
+          <span class="bar-label">{{ month_names[m - 1] }}</span>
+        </div>
+        {% endfor %}
+      </div>
+    </div>
+    {% endfor %}
+
+    {# Sankey: month -> category. Rows are aggregated and drawn by the script below. #}
+    {% set rows = [] %}
+    {% for a in dates %}
+      {% set _ = rows.append({'m': a.date.strftime('%Y-%m'), 'c': a.category.name}) %}
+    {% endfor %}
+    <div class="chart-card">
+      <div class="chart-card-head">
+        <h2>Month to category flow</h2>
+        <span class="archive-count">top 10 categories</span>
+      </div>
+      <p class="chart-summary">Band width is the number of posts. Hover a band or a node to highlight it. Remaining categories are grouped as Other.</p>
+      <div id="sankey" class="sankey" aria-label="Sankey diagram of posts flowing from month to category"></div>
+    </div>
+
+    {# Radial stacked bars: most used words across all article bodies, split by quarter. #}
+    <div class="chart-card">
+      <div class="chart-card-head">
+        <h2>Most used words</h2>
+        <span class="archive-count">top 10 words</span>
+      </div>
+      <p class="chart-summary">Counted across the text of all {{ dates|length }} posts. Code blocks, links and common filler words are ignored. Each ring is one word, and its colours show the quarter it was written in.</p>
+      <div id="radial-words" class="radial-words" aria-label="Radial bar chart of the most used words"></div>
+    </div>
+
+    <div class="chart-card">
+      <div class="chart-card-head">
+        <h2>Blog activity polar chart</h2>
+        <span id="polar-year" class="archive-count"></span>
+      </div>
+      <p class="chart-summary">The ring of bars shows posts per month. The bubbles show how many of those posts came from each category group: bigger and further out means more posts. The outer bands mark the four quarters.</p>
+      <div id="polar-activity" class="polar-activity" aria-label="Polar chart of posts per month with category group bubbles"></div>
+    </div>
+  </div>
+</section>
+<script>
+(function () {
+  var rows = {{ rows|tojson }};
+  var TOP_N = 10;
+  // Chart-only grouping of similar categories. Post front matter is not changed.
+  var GROUPS = {{ category_groups|tojson }};
+  rows = rows.map(function (r) { return { m: r.m, c: GROUPS[r.c] || r.c }; });
+  var host = document.getElementById('sankey');
+  if (!host || !rows.length) { return; }
+
+  var MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+  var NS = 'http://www.w3.org/2000/svg';
+
+  // Totals per category, then keep the top N and group the rest.
+  var catTotals = {};
+  rows.forEach(function (r) { catTotals[r.c] = (catTotals[r.c] || 0) + 1; });
+  var ranked = Object.keys(catTotals).sort(function (a, b) {
+    return catTotals[b] - catTotals[a] || a.localeCompare(b);
+  });
+  var top = ranked.slice(0, TOP_N);
+  var hasOther = ranked.length > TOP_N;
+  var catNames = hasOther ? top.concat(['Other']) : top;
+
+  // Flow counts: month key -> category -> count.
+  var monthKeys = [];
+  var flow = {};
+  rows.forEach(function (r) {
+    var cat = top.indexOf(r.c) >= 0 ? r.c : 'Other';
+    if (!flow[r.m]) { flow[r.m] = {}; monthKeys.push(r.m); }
+    flow[r.m][cat] = (flow[r.m][cat] || 0) + 1;
+  });
+  monthKeys.sort();
+
+  var monthTotal = {};
+  monthKeys.forEach(function (k) {
+    monthTotal[k] = Object.keys(flow[k]).reduce(function (s, c) { return s + flow[k][c]; }, 0);
+  });
+  var catTotal = {};
+  catNames.forEach(function (c) {
+    catTotal[c] = monthKeys.reduce(function (s, k) { return s + (flow[k][c] || 0); }, 0);
+  });
+
+  // Layout.
+  var W = 900, H = 460, PAD_T = 10, GAP = 8, NODE_W = 14;
+  var LEFT_X = 80, RIGHT_X = W - 190;
+  var avail = H - PAD_T * 2;
+  var scale = Math.min(
+    (avail - GAP * (monthKeys.length - 1)) / rows.length,
+    (avail - GAP * (catNames.length - 1)) / rows.length
+  );
+
+  function place(names, totals) {
+    var y = PAD_T, out = {};
+    names.forEach(function (n) {
+      var h = totals[n] * scale;
+      out[n] = { y: y, h: h, off: 0 };
+      y += h + GAP;
+    });
+    return out;
+  }
+  var left = place(monthKeys, monthTotal);
+  var right = place(catNames, catTotal);
+
+  var palette = ['#d8b58a', '#7fb7e6', '#9bd1a0', '#e59a9a', '#b9a3e3', '#e6c86e', '#74c7c0', '#e0a1c9', '#c9d27a', '#e8946b', '#8d99a8'];
+  var color = {};
+  catNames.forEach(function (c, i) { color[c] = c === 'Other' ? palette[palette.length - 1] : palette[i % (palette.length - 1)]; });
+
+  function monthLabel(k) {
+    var p = k.split('-');
+    return MONTHS[parseInt(p[1], 10) - 1] + ' ' + p[0];
+  }
+  function el(name, attrs, text) {
+    var e = document.createElementNS(NS, name);
+    Object.keys(attrs || {}).forEach(function (a) { e.setAttribute(a, attrs[a]); });
+    if (text !== undefined) { e.textContent = text; }
+    return e;
+  }
+
+  var svg = el('svg', { viewBox: '0 0 ' + W + ' ' + H, width: '100%', role: 'img' });
+  var linkLayer = el('g', {});
+  var nodeLayer = el('g', {});
+  svg.appendChild(linkLayer);
+  svg.appendChild(nodeLayer);
+
+  var links = [];
+  monthKeys.forEach(function (k) {
+    catNames.forEach(function (c) {
+      var v = flow[k][c];
+      if (!v) { return; }
+      var h = v * scale;
+      var s = left[k], t = right[c];
+      var y0 = s.y + s.off + h / 2;
+      var y1 = t.y + t.off + h / 2;
+      s.off += h;
+      t.off += h;
+      var x0 = LEFT_X + NODE_W, x1 = RIGHT_X, mx = (x0 + x1) / 2;
+      var path = el('path', {
+        d: 'M' + x0 + ',' + y0 + ' C' + mx + ',' + y0 + ' ' + mx + ',' + y1 + ' ' + x1 + ',' + y1,
+        fill: 'none',
+        stroke: color[c],
+        'stroke-width': Math.max(h, 1),
+        'stroke-opacity': 0.45,
+        'class': 'sk-link'
+      });
+      path.appendChild(el('title', {}, monthLabel(k) + ' to ' + c + ': ' + v + (v === 1 ? ' post' : ' posts')));
+      linkLayer.appendChild(path);
+      links.push({ node: path, m: k, c: c });
+    });
+  });
+
+  function highlight(test) {
+    links.forEach(function (l) {
+      l.node.setAttribute('stroke-opacity', test(l) ? 0.85 : 0.1);
+    });
+  }
+  function reset() {
+    links.forEach(function (l) { l.node.setAttribute('stroke-opacity', 0.45); });
+  }
+  function bind(node, test) {
+    node.addEventListener('mouseenter', function () { highlight(test); });
+    node.addEventListener('mouseleave', reset);
+  }
+  links.forEach(function (l) {
+    bind(l.node, function (x) { return x === l; });
+  });
+
+  monthKeys.forEach(function (k) {
+    var n = left[k];
+    var g = el('g', { 'class': 'sk-node' });
+    g.appendChild(el('rect', { x: LEFT_X, y: n.y, width: NODE_W, height: Math.max(n.h, 1), fill: '#8d99a8' }));
+    g.appendChild(el('text', { x: LEFT_X - 8, y: n.y + n.h / 2, 'text-anchor': 'end', 'dominant-baseline': 'middle' }, monthLabel(k)));
+    g.appendChild(el('title', {}, monthLabel(k) + ': ' + monthTotal[k] + ' posts'));
+    bind(g, function (l) { return l.m === k; });
+    nodeLayer.appendChild(g);
+  });
+  catNames.forEach(function (c) {
+    var n = right[c];
+    var g = el('g', { 'class': 'sk-node' });
+    g.appendChild(el('rect', { x: RIGHT_X, y: n.y, width: NODE_W, height: Math.max(n.h, 1), fill: color[c] }));
+    g.appendChild(el('text', { x: RIGHT_X + NODE_W + 8, y: n.y + n.h / 2, 'dominant-baseline': 'middle' }, c + ' (' + catTotal[c] + ')'));
+    g.appendChild(el('title', {}, c + ': ' + catTotal[c] + ' posts'));
+    bind(g, function (l) { return l.c === c; });
+    nodeLayer.appendChild(g);
+  });
+
+  host.appendChild(svg);
+})();
+</script>
+<script>
+(function () {
+  var words = {{ (dates|top_words(10))|tojson }};
+  var host = document.getElementById('radial-words');
+  if (!host || !words.length) { return; }
+
+  var NS = 'http://www.w3.org/2000/svg';
+  var QUARTERS = ['Q1 (Jan-Mar)', 'Q2 (Apr-Jun)', 'Q3 (Jul-Sep)', 'Q4 (Oct-Dec)'];
+  var COLORS = ['#7fb7e6', '#9bd1a0', '#d8b58a', '#e59a9a'];
+
+  var W = 640, H = 640, CX = 320, CY = 330;
+  var OUTER = 270, THICK = 18, GAP = 6, SWEEP = Math.PI * 1.5;
+
+  function el(name, attrs, text) {
+    var e = document.createElementNS(NS, name);
+    Object.keys(attrs || {}).forEach(function (a) { e.setAttribute(a, attrs[a]); });
+    if (text !== undefined) { e.textContent = text; }
+    return e;
+  }
+  // Angle 0 is 12 o'clock, increasing clockwise.
+  function pt(r, a) { return [CX + r * Math.sin(a), CY - r * Math.cos(a)]; }
+  function arc(r, a0, a1) {
+    var p0 = pt(r, a0), p1 = pt(r, a1);
+    var large = (a1 - a0) > Math.PI ? 1 : 0;
+    return 'M' + p0[0] + ',' + p0[1] + ' A' + r + ',' + r + ' 0 ' + large + ' 1 ' + p1[0] + ',' + p1[1];
+  }
+  function niceStep(max) {
+    var raw = max / 8, mag = Math.pow(10, Math.floor(Math.log10(raw)));
+    var f = raw / mag;
+    return (f <= 1 ? 1 : f <= 2 ? 2 : f <= 5 ? 5 : 10) * mag;
+  }
+
+  var maxTotal = Math.max.apply(null, words.map(function (w) { return w.total; }));
+  var step = niceStep(maxTotal);
+  var axisMax = Math.ceil(maxTotal / step) * step;
+  function angleFor(v) { return (v / axisMax) * SWEEP; }
+
+  var svg = el('svg', { viewBox: '0 0 ' + W + ' ' + H, width: '100%', role: 'img' });
+
+  // Axis tick labels around the outside, from 0 at the top.
+  for (var v = 0; v <= axisMax; v += step) {
+    var tp = pt(OUTER + THICK / 2 + 14, angleFor(v));
+    svg.appendChild(el('text', { x: tp[0], y: tp[1], 'text-anchor': 'middle', 'dominant-baseline': 'middle', 'class': 'rw-tick' }, String(v)));
+  }
+
+  words.forEach(function (w, i) {
+    var r = OUTER - i * (THICK + GAP);
+    // Faint track so short rings still show their full lane.
+    svg.appendChild(el('path', { d: arc(r, 0, SWEEP), fill: 'none', stroke: 'currentColor', 'stroke-opacity': 0.08, 'stroke-width': THICK }));
+
+    var start = 0;
+    w.q.forEach(function (count, qi) {
+      if (!count) { return; }
+      var a0 = angleFor(start), a1 = angleFor(start + count);
+      var seg = el('path', { d: arc(r, a0, a1), fill: 'none', stroke: COLORS[qi], 'stroke-width': THICK, 'class': 'rw-seg' });
+      seg.appendChild(el('title', {}, w.word + ' - ' + QUARTERS[qi] + ': ' + count + ' (total ' + w.total + ')'));
+      svg.appendChild(seg);
+      start += count;
+    });
+
+    var lp = pt(r, 0);
+    svg.appendChild(el('text', { x: lp[0] - 10, y: lp[1], 'text-anchor': 'end', 'dominant-baseline': 'middle', 'class': 'rw-label' }, w.word));
+  });
+
+  // Legend.
+  var legend = el('g', {});
+  var lx = CX - 270;
+  QUARTERS.forEach(function (q, qi) {
+    legend.appendChild(el('rect', { x: lx, y: H - 26, width: 12, height: 12, rx: 3, fill: COLORS[qi] }));
+    legend.appendChild(el('text', { x: lx + 18, y: H - 20, 'dominant-baseline': 'middle', 'class': 'rw-tick' }, q));
+    lx += 140;
+  });
+  svg.appendChild(legend);
+
+  host.appendChild(svg);
+})();
+</script>
+<script>
+(function () {
+  var rows = {{ rows|tojson }};
+  var GROUPS = {{ category_groups|tojson }};
+  var host = document.getElementById('polar-activity');
+  if (!host || !rows.length) { return; }
+
+  var NS = 'http://www.w3.org/2000/svg';
+  var MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+  var QUARTER_COLORS = ['#7fb7e6', '#9bd1a0', '#d8b58a', '#e59a9a'];
+  var SERIES = ['GenAI', 'AI Engineering', 'Other'];
+  var SERIES_COLORS = ['#5fd0e6', '#e8d08a', '#f08a5d'];
+
+  // Only the most recent year is drawn so each month has one slot.
+  var year = Math.max.apply(null, rows.map(function (r) { return parseInt(r.m.slice(0, 4), 10); }));
+  document.getElementById('polar-year').textContent = String(year);
+
+  var months = [];
+  for (var i = 0; i < 12; i++) { months.push({ total: 0, g: { 'GenAI': 0, 'AI Engineering': 0, 'Other': 0 } }); }
+  var yearTotal = 0;
+  rows.forEach(function (r) {
+    if (parseInt(r.m.slice(0, 4), 10) !== year) { return; }
+    var mi = parseInt(r.m.slice(5, 7), 10) - 1;
+    var grp = GROUPS[r.c] || r.c;
+    if (SERIES.indexOf(grp) < 0 || grp === 'Other') { grp = 'Other'; }
+    months[mi].total += 1;
+    months[mi].g[grp] += 1;
+    yearTotal += 1;
+  });
+  var maxTotal = Math.max.apply(null, months.map(function (m) { return m.total; }));
+  var maxGroup = Math.max.apply(null, months.map(function (m) {
+    return Math.max(m.g['GenAI'], m.g['AI Engineering'], m.g['Other']);
+  }));
+  if (!maxTotal) { return; }
+
+  function el(name, attrs, text) {
+    var e = document.createElementNS(NS, name);
+    Object.keys(attrs || {}).forEach(function (a) { e.setAttribute(a, attrs[a]); });
+    if (text !== undefined) { e.textContent = text; }
+    return e;
+  }
+  var DEG = Math.PI / 180;
+  var W = 700, H = 740, CX = 350, CY = 350;
+  var R_DISC = 346, R_BAND = 318, BAND_W = 34, R_CORE = 165, BAR_MAX = 58;
+  var R_BUB0 = 234, R_BUB1 = 282, BUB_MAX = 12;
+  var QGAP = 16, QSPAN = 90 - QGAP, SLOT = QSPAN / 3;
+
+  // Angle in degrees, 0 at 12 o'clock, clockwise.
+  function pt(r, deg) { var a = deg * DEG; return [CX + r * Math.sin(a), CY - r * Math.cos(a)]; }
+  function arcPath(r, d0, d1) {
+    var p0 = pt(r, d0), p1 = pt(r, d1);
+    return 'M' + p0[0] + ',' + p0[1] + ' A' + r + ',' + r + ' 0 ' + (Math.abs(d1 - d0) > 180 ? 1 : 0) + ' ' + (d1 >= d0 ? 1 : 0) + ' ' + p1[0] + ',' + p1[1];
+  }
+  function sectorPath(r0, r1, d0, d1) {
+    var a = pt(r0, d0), b = pt(r0, d1), c = pt(r1, d1), d = pt(r1, d0);
+    return 'M' + a[0] + ',' + a[1] + ' A' + r0 + ',' + r0 + ' 0 0 1 ' + b[0] + ',' + b[1] +
+      ' L' + c[0] + ',' + c[1] + ' A' + r1 + ',' + r1 + ' 0 0 0 ' + d[0] + ',' + d[1] + ' Z';
+  }
+
+  var svg = el('svg', { viewBox: '0 0 ' + W + ' ' + H, width: '100%', role: 'img' });
+  var defs = el('defs', {});
+  var grad = el('radialGradient', { id: 'polar-core-grad', cx: '50%', cy: '50%', r: '50%' });
+  grad.appendChild(el('stop', { offset: '0%', 'stop-color': '#2b2547' }));
+  grad.appendChild(el('stop', { offset: '100%', 'stop-color': '#3d3a5c' }));
+  defs.appendChild(grad);
+  svg.appendChild(defs);
+
+  svg.appendChild(el('circle', { cx: CX, cy: CY, r: R_DISC, 'class': 'pl-disc' }));
+  [R_BUB0, (R_BUB0 + R_BUB1) / 2, R_BUB1].forEach(function (r) {
+    svg.appendChild(el('circle', { cx: CX, cy: CY, r: r, fill: 'none', stroke: 'currentColor', 'stroke-opacity': 0.25, 'stroke-dasharray': '3 4' }));
+  });
+  svg.appendChild(el('circle', { cx: CX, cy: CY, r: R_CORE, fill: 'url(#polar-core-grad)', stroke: '#6f8fd8', 'stroke-width': 1.5 }));
+
+  // Quarter bands with curved labels. Bottom labels use a reversed path so text reads upright.
+  for (var q = 0; q < 4; q++) {
+    var q0 = q * 90 + QGAP / 2, q1 = q0 + QSPAN;
+    svg.appendChild(el('path', { d: arcPath(R_BAND, q0, q1), fill: 'none', stroke: QUARTER_COLORS[q], 'stroke-width': BAND_W }));
+    var bottom = q === 1 || q === 2;
+    var labelId = 'polar-label-' + q;
+    var labelPath = bottom ? arcPath(R_BAND + 5, q1, q0) : arcPath(R_BAND - 5, q0, q1);
+    svg.appendChild(el('path', { id: labelId, d: labelPath, fill: 'none' }));
+    var t = el('text', { 'class': 'pl-band-label', 'text-anchor': 'middle' });
+    var tp = el('textPath', { href: '#' + labelId, startOffset: '50%' }, 'Q' + (q + 1));
+    t.appendChild(tp);
+    svg.appendChild(t);
+  }
+
+  months.forEach(function (m, mi) {
+    var q = Math.floor(mi / 3), within = mi % 3;
+    var d0 = q * 90 + QGAP / 2 + within * SLOT;
+    var mid = d0 + SLOT / 2;
+
+    var lp = pt(R_CORE - 14, mid);
+    svg.appendChild(el('text', { x: lp[0], y: lp[1], 'text-anchor': 'middle', 'dominant-baseline': 'middle', 'class': 'pl-month' }, MONTHS[mi]));
+    if (!m.total) { return; }
+
+    var h = (m.total / maxTotal) * BAR_MAX;
+    var bar = el('path', { d: sectorPath(R_CORE, R_CORE + h, d0 + SLOT * 0.1, d0 + SLOT * 0.9), fill: QUARTER_COLORS[q], 'fill-opacity': 0.85, stroke: '#2b2547', 'stroke-width': 1, 'class': 'pl-bar' });
+    bar.appendChild(el('title', {}, MONTHS[mi] + ' ' + year + ': ' + m.total + (m.total === 1 ? ' post' : ' posts')));
+    svg.appendChild(bar);
+
+    SERIES.forEach(function (name, si) {
+      var v = m.g[name];
+      if (!v) { return; }
+      var r = R_BUB0 + (v / maxGroup) * (R_BUB1 - R_BUB0);
+      var c = pt(r, mid + (si - 1) * SLOT * 0.27);
+      var size = 3 + BUB_MAX * Math.sqrt(v / maxGroup);
+      var dot = el('circle', { cx: c[0], cy: c[1], r: size, fill: SERIES_COLORS[si], 'fill-opacity': 0.92, 'class': 'pl-bubble' });
+      dot.appendChild(el('title', {}, MONTHS[mi] + ' ' + year + ', ' + name + ': ' + v + (v === 1 ? ' post' : ' posts')));
+      svg.appendChild(dot);
+    });
+  });
+
+  // Centre title.
+  svg.appendChild(el('text', { x: CX, y: CY - 14, 'text-anchor': 'middle', 'class': 'pl-title' }, 'Blog'));
+  svg.appendChild(el('text', { x: CX, y: CY + 22, 'text-anchor': 'middle', 'class': 'pl-title' }, 'Activity'));
+  svg.appendChild(el('text', { x: CX, y: CY + 52, 'text-anchor': 'middle', 'class': 'pl-sub' }, yearTotal + ' posts in ' + year));
+
+  // Legend under the chart.
+  var legend = el('g', {});
+  var items = SERIES.map(function (n, i) { return { n: n, c: SERIES_COLORS[i] }; });
+  var lx = CX - 190;
+  items.forEach(function (it) {
+    legend.appendChild(el('circle', { cx: lx, cy: H - 22, r: 6, fill: it.c }));
+    legend.appendChild(el('text', { x: lx + 14, y: H - 22, 'dominant-baseline': 'middle', 'class': 'pl-legend' }, it.n));
+    lx += 130;
+  });
+  svg.appendChild(legend);
+
+  host.appendChild(svg);
+})();
+</script>
+<style>
+  .polar-activity svg { display: block; max-width: 700px; margin: 0 auto; height: auto; color: var(--text); }
+  .polar-activity .pl-disc { fill: #464a63; }
+  .polar-activity text { fill: var(--heading); }
+  .polar-activity .pl-band-label { fill: #14161d; font-size: 12px; font-weight: 700; letter-spacing: 0.12em; }
+  .polar-activity .pl-month { fill: #c9cfe6; font-size: 11px; }
+  .polar-activity .pl-title { fill: #ffffff; font-size: 34px; font-family: var(--display-font); }
+  .polar-activity .pl-sub { fill: #c9cfe6; font-size: 13px; }
+  .polar-activity .pl-legend { fill: var(--text); font-size: 13px; }
+  .polar-activity .pl-bar:hover, .polar-activity .pl-bubble:hover { opacity: 0.75; }
+  .radial-words svg { display: block; max-width: 640px; margin: 0 auto; height: auto; color: var(--text); }
+  .radial-words text { fill: var(--text); }
+  .radial-words .rw-label { font-size: 13px; }
+  .radial-words .rw-tick { font-size: 11px; fill: var(--muted); }
+  .radial-words .rw-seg:hover { opacity: 0.75; }
+  .sankey svg { display: block; max-width: 100%; height: auto; }
+  .sankey text { fill: var(--text); font-size: 12px; }
+  .sankey .sk-link { transition: stroke-opacity 0.15s ease; }
+  .sankey .sk-node { cursor: default; }
+  .chart-summary {
+    margin: 0 0 24px;
+    color: var(--muted);
+    font-size: 14px;
+  }
+  .chart-card {
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 16px 20px 12px;
+    margin: 0 0 24px;
+    background: transparent;
+  }
+  .chart-card-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    margin-bottom: 8px;
+  }
+  .chart-card-head h2 { margin: 0; }
+  .bar-chart {
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    gap: 8px;
+    align-items: end;
+  }
+  .bar-col {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    min-width: 0;
+  }
+  .bar-value {
+    height: 18px;
+    font-family: var(--mono-font);
+    font-size: 12px;
+    color: var(--heading);
+  }
+  .bar-track {
+    display: flex;
+    align-items: flex-end;
+    width: 100%;
+    height: 160px;
+    border-bottom: 1px solid var(--border);
+  }
+  .bar {
+    width: 100%;
+    background: var(--accent);
+    border-radius: 4px 4px 0 0;
+    min-height: 0;
+    transition: opacity 0.15s ease;
+  }
+  .bar-col:hover .bar { opacity: 0.75; }
+  .bar-label {
+    margin-top: 6px;
+    font-size: 12px;
+    color: var(--muted);
+  }
+  @media (max-width: 600px) {
+    .bar-chart { gap: 4px; }
+    .bar-track { height: 110px; }
+    .bar-label { font-size: 10px; }
+    .bar-value { font-size: 10px; }
+  }
+</style>
+{% endblock %}
