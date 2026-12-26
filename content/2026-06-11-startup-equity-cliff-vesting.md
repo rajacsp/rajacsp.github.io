@@ -3,6 +3,9 @@ Date: 2026-06-11
 Category: Startup
 Tags: equity, vesting, stock-options, startups, founders
 Slug: startup-equity-cliff-vesting
+Cover: image/2026-06-11-startup-equity-cliff-vesting/1798328681073-opt.jpg
+
+![1798328681073](image/2026-06-11-startup-equity-cliff-vesting/1798328681073-opt.jpg)
 
 A startup employee equity cliff period is the minimum amount of time an employee must stay with the company before earning any ownership rights to their stock options or equity grants.
 
