@@ -4,6 +4,9 @@ Category: AI Engineering
 Tags: inference, LLM, efficiency, cost-optimization, local-first
 Slug: why-lean-inference-matters
 Status: Published
+Cover: image/2026-08-21-why-lean-inference-matters/1798310924337-opt.jpg
+
+![1798310924337](image/2026-08-21-why-lean-inference-matters/1798310924337-opt.jpg)
 
 The frontier of AI is no longer just about who has the biggest model. It's
 about who can run intelligence cheaply, quickly, and everywhere. That shift

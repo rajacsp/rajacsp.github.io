@@ -3,6 +3,9 @@ Date: 2026-04-17
 Category: GenAI
 Tags: Agentic AI, MCP, RAG, Multi-Agent, Memory, Agent Architecture
 Slug: six-agentic-ai-terms-you-must-know
+Cover: image/2026-04-17-six-agentic-ai-terms-you-must-know/1798310625491-opt.jpg
+
+![1798310625491](image/2026-04-17-six-agentic-ai-terms-you-must-know/1798310625491-opt.jpg)
 
 If you are shipping agentic systems in 2026 and these six terms are fuzzy, you are building on sand. This is the foundational vocabulary — not hype, not vendor marketing, just the concepts that actually show up when you are designing, debugging, or scaling an agent pipeline.
 

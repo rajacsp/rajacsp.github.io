@@ -3,6 +3,9 @@ Date: 2026-04-17
 Category: Engineering Stories
 Tags: passwords, encoding, human-computer gap, security, UX
 Slug: the-great-password-dilemma
+Cover: image/2026-04-18-password-dilemma/1798311159435-opt.jpg
+
+![1798311159435](image/2026-04-18-password-dilemma/1798311159435-opt.jpg)
 
 We encode information every single day — and we almost never think about it.
 
@@ -26,7 +29,7 @@ This is exactly what happens at system boundaries.
 
 **Human memory stores intent, not bytes** — The student was not wrong. She remembered her password perfectly. She stored the *intent* — a fruit word followed by the numbers one through four, spelled out. The login form stored the *bytes*. These are two different things, and neither party was broken. The interface between them was.
 
-![1776471381417]({static}/image/2026-12-31-password-dilemma/1776471381417.png)
+![1776471381417]({static}/image/2026-12-31-password-dilemma/1776471381417-opt.jpg)
 
 
 
