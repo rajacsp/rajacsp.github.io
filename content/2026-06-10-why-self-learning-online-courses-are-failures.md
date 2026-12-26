@@ -3,6 +3,9 @@ Date: 2026-06-10
 Category: Learning
 Tags: edtech, online-learning, course-design, kactii-academy, learning-philosophy
 Slug: why-self-learning-courses-are-failures
+Cover: image/2026-06-10-why-self-learning-online-courses-are-failures/1798307778749-opt.jpg
+
+![1798307778749](image/2026-06-10-why-self-learning-online-courses-are-failures/1798307778749-opt.jpg)
 
 Self-learning courses promise freedom — learn anytime, anywhere, at your own pace. But that same freedom is what kills most of them. The completion numbers tell the story: median completion rates for online courses sit around 12.6%, with the worst performers near 0.7% and even the best topping out around 52%. The platforms stripped away the friction of the classroom and accidentally removed the human scaffolding that made learning stick.
 
