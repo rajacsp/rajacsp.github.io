@@ -1,8 +1,11 @@
 Title: Every Claude Code Concept You Need to Know
-Date: 2026-04-11
+Date: 2026-04-04
 Category: GenAI
 Tags: GenAI, Claude-Code, LLM, agents, developer-tools, local-AI
 Slug: every-claude-code-concept-you-need-to-know
+Cover: image/2026-04-04-every-claude-code-concept-you-need-to-know/1798308142376-opt.jpg
+
+![1798308142376](image/2026-04-04-every-claude-code-concept-you-need-to-know/1798308142376-opt.jpg)
 
 Claude Code is not a chatbot. It lives in your terminal, reads your actual files, writes code, runs commands, and executes multi-step workflows — all with your permission. Here are 30 concepts you need to understand it properly. No fluff, no hand-holding.
 

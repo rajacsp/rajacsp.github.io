@@ -3,6 +3,9 @@ Date: 2026-04-18
 Category: GenAI
 Tags: LLM, Inference, Optimization, Quantization, KV Cache, Speculative Decoding, Flash Attention
 Slug: llm-inference-optimization-techniques
+Cover: image/2026-04-16-llm-inference-optimization/1798308738418-opt.jpg
+
+![1798308738418](image/2026-04-16-llm-inference-optimization/1798308738418-opt.jpg)
 
 When you send a prompt to an LLM, three layers shape how fast you get a response: the hardware (GPUs, TPUs, LPUs), the model size and architecture, and the inference engine strategies sitting on top. Most of the latency battle is fought at that third layer — and the core problem is this: token generation is memory-bound. Loading model weights to produce a single token is expensive. Once those weights are loaded, the compute itself costs almost nothing. Every technique below attacks that bottleneck from a different angle.
 

@@ -3,6 +3,9 @@ Date: 2026-04-17
 Category: GenAI Basics
 Tags: langchain, prompt-engineering, beginner, kactii
 Slug: prompttemplate-explained-for-10-year-old
+Cover: image/2026-04-17-prompt-template-explained/1798309352967-opt.jpg
+
+![1798309352967](image/2026-04-17-prompt-template-explained/1798309352967-opt.jpg)
 
 PromptTemplate is one of those ideas that sounds technical but is actually something you already understand from everyday life. Here are three ways to see it clearly.
 

@@ -4,6 +4,9 @@ Category: Language
 Tags: Toponymic Surnames, Telugu, Onomastics, Naming Conventions, India
 Slug: toponymic-surnames-telugu-naming
 Status: Published
+Cover: image/2026-08-29-toponymic-surnames/1798308394005-opt.jpg
+
+![1798308394005](image/2026-08-29-toponymic-surnames/1798308394005-opt.jpg)
 
 A toponymic surname is a family name derived from a place — a village, town, city, region, or geographic feature. It is one of the oldest and most widespread ways human families have come to be named, and among Telugu people it is close to the rule rather than the exception.
 
