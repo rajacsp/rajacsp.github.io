@@ -3,6 +3,9 @@ Date: 2026-04-15
 Category: DevTools
 Tags: git, terminal, shell, zsh, productivity
 Slug: git-upstream-demystified-set-upstream-aliases-shell-functions
+Cover: image/2026-04-15-git-upstream-demystified-set-upstream-aliases-shell-functions/1798328091826-opt.jpg
+
+![1798328091826](image/2026-04-15-git-upstream-demystified-set-upstream-aliases-shell-functions/1798328091826-opt.jpg)
 
 If you've ever wondered what `--set-upstream` really means in Git — or why it isn't just called `--set-remote` — this post breaks it down, along with practical tricks to explore Git options faster.
 

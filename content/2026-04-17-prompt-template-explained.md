@@ -3,6 +3,7 @@ Date: 2026-04-17
 Category: GenAI Basics
 Tags: langchain, prompt-engineering, beginner, kactii
 Slug: prompttemplate-explained-for-10-year-old
+Status: Published
 Cover: image/2026-04-17-prompt-template-explained/1798309352967-opt.jpg
 
 ![1798309352967](image/2026-04-17-prompt-template-explained/1798309352967-opt.jpg)

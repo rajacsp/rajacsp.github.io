@@ -3,6 +3,9 @@ Date: 2026-04-15
 Category: Agents
 Tags: agentlegatus, multi-agent, llm, open-source, orchestration, python, langgraph, vendor-agnostic
 Slug: agentlegatus-terraform-for-ai-agents
+Cover: image/2026-04-16-agent-legatus/1798327987680-opt.jpg
+
+![1798327987680](image/2026-04-16-agent-legatus/1798327987680-opt.jpg)
 
 The multi-agent space is fracturing fast. Teams pick LangGraph one quarter, switch to CrewAI the next, then discover Google ADK or AWS Strands and wonder if they should migrate again. Every switch costs weeks — ripping out abstractions, rewriting orchestration logic, re-testing state management. This is the exact problem Terraform solved for infrastructure: you shouldn't be locked into a provider. You should declare *what* you want, and swap *where* it runs.
 
