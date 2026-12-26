@@ -3,6 +3,9 @@ Date: 2026-06-12
 Category: GenAI
 Tags: GenAI, RAG, KnowledgeGraph, AgentScope, Mainframe, GraphRAG, Python, COBOL
 Slug: graphrag-mainframe-abend-troubleshooting-agentscope
+Cover: image/2026-06-12-graphrag-mainframe-abend-troubleshooting-agentscope/1798329122975-opt.jpg
+
+![1798329122975](image/2026-06-12-graphrag-mainframe-abend-troubleshooting-agentscope/1798329122975-opt.jpg)
 
 Most mainframe troubleshooting RAGs fail at the same place: retrieval. An abend code like S0C7 is a near-exact lookup, not a fuzzy semantic match — but vector search happily returns the S0C4 chunk because the embeddings sit close together. And job dependencies are graph-shaped: an abend in step 3 cascades to downstream jobs, and plain RAG flattens that structure into disconnected paragraphs. The fix is a knowledge graph that traverses real relationships instead of guessing with cosine similarity.
 
