@@ -3,6 +3,7 @@ Date: 2026-12-28
 Category: Books
 Tags: RiskTakingGene, Entrepreneurship, Founders, Psychology, DecisionMaking, Leanpub, Kactii
 Slug: the-risk-taking-gene-why-some-people-keep-leaping
+Featured: yes
 Status: Published
 Cover: image/2026-12-28-the-risk-taking-gene-why-some-people-keep-leaping/1798327466407-opt.jpg
 
