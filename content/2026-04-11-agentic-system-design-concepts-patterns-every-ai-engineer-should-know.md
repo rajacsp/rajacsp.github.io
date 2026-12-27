@@ -3,6 +3,9 @@ Date: 2026-04-11
 Category: GenAI
 Tags: GenAI, AI-agents, LLM, agentic-systems, design-patterns, reliability
 Slug: agentic-system-design-concepts-patterns-every-ai-engineer-should-know
+Cover: image/2026-04-11-agentic-system-design-concepts-patterns-every-ai-engineer-should-know/1798330316094-opt.jpg
+
+![1798330316094](image/2026-04-11-agentic-system-design-concepts-patterns-every-ai-engineer-should-know/1798330316094-opt.jpg)
 
 Building reliable AI agents isn't just about picking the right model — it's about the patterns you wire around it. Here's a concise reference of 15 agentic system design concepts worth knowing. Two lines each — just enough to understand what they do and why they matter.
 

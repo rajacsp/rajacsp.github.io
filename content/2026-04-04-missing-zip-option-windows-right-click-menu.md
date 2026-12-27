@@ -3,6 +3,9 @@ Date: 2026-04-11
 Category: Windows
 Tags: Windows, tips, context-menu, troubleshooting, productivity
 Slug: missing-zip-option-windows-right-click-menu
+Cover: image/2026-04-04-missing-zip-option-windows-right-click-menu/1798330199387-opt.jpg
+
+![1798330199387](image/2026-04-04-missing-zip-option-windows-right-click-menu/1798330199387-opt.jpg)
 
 The classic "Send to → Compressed (zipped) folder" option sometimes disappears from the Windows right-click context menu. Here's what causes it and how to get it back in under two minutes.
 

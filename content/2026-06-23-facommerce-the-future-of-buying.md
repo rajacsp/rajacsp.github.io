@@ -3,6 +3,9 @@ Date: 2026-06-28
 Category: Commerce
 Tags: agentic-commerce, fashion, retail, AI-agents, FACommerce
 Slug: facommerce-the-future-of-buying
+Cover: image/2026-06-23-facommerce-the-future-of-buying/1798330053879-opt.jpg
+
+![1798330053879](image/2026-06-23-facommerce-the-future-of-buying/1798330053879-opt.jpg)
 
 For two decades, online shopping has asked us to do the work. We type queries, scroll grids, open ten tabs, compare sizing charts, abandon carts, and come back three days later when the algorithm finally serves the right ad. The store is a catalog and we are the search engine. FACommerce — Fashion-Agentic-Commerce — inverts that relationship. Instead of a human navigating a store, an agent navigates the market on the human's behalf. You state intent; the agent does the buying.
 

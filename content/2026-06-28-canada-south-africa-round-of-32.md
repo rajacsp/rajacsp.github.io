@@ -4,6 +4,9 @@ Category: Sports
 Tags: world-cup, canada, south-africa, knockout-stage, jesse-marsch
 Slug: canada-south-africa-round-of-32
 Status: Published
+Cover: image/2026-06-28-zzemplatecopy/1798330557146-opt.jpg
+
+![1798330557146](image/2026-06-28-zzemplatecopy/1798330557146-opt.jpg)
 
 Canada beat South Africa 1-0 at SoFi Stadium in Inglewood on June 28, 2026, with a Stephen Eustáquio goal in the 92nd minute, advancing to the World Cup Round of 16 for the first time in the nation's history. The match stayed scoreless deep into stoppage time, a tight and nervy knockout between two sides playing their first-ever World Cup knockout match. South Africa came in with a clear defensive plan and nearly held it; Canada refused to settle for a draw and got rewarded at the death.
 

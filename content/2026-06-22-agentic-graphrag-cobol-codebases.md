@@ -4,6 +4,9 @@ Category: Knowledge Graphs
 Tags: GraphRAG, COBOL, LangGraph, Neo4j, Agentic AI, Legacy Modernization
 Slug: agentic-graphrag-cobol-codebases
 Status: published
+Cover: image/2026-06-22-agentic-graphrag-cobol-codebases/1798329902356-opt.jpg
+
+![1798329902356](image/2026-06-22-agentic-graphrag-cobol-codebases/1798329902356-opt.jpg)
 
 Disclaimer:
 This is a shadow article of https://medium.com/@vineetchachondia/from-static-graphs-to-thinking-systems-agentic-graphrag-for-cobol-codebases-fcea6d1b62a6
