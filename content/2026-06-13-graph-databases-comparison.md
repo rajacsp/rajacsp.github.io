@@ -4,6 +4,9 @@ Category: Knowledge Graphs
 Tags: graph-databases, neo4j, kuzu, networkx, rdflib, cypher, sparql
 Slug: graph-databases-comparison
 Status: published
+Cover: image/2026-06-13-graph-databases-comparison/1798329618007-opt.jpg
+
+![1798329618007](image/2026-06-13-graph-databases-comparison/1798329618007-opt.jpg)
 
 Choosing a graph backend is less about finding the "best" tool and more about matching the tool to your scale, query style, and deployment constraints. This is a survey of the main options across three tiers: in-process libraries, embedded file-based engines, and full graph database servers. Each entry below gives the trade-offs that actually matter when you sit down to build.
 
